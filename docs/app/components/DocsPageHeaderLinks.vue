@@ -2,10 +2,10 @@
 import { useClipboard } from '@vueuse/core'
 import { joinURL } from 'ufo'
 
-// Docus' "Copy page" menu for a static site on GitHub Pages: no MCP items (there is no
-// server to run one, /mcp would 404), and the Markdown of the page fetched with
-// app.baseURL — Docus fetched /raw/... at the root of the domain, outside the site's
-// subfolder. Otherwise the same as docus/app/components/docs/DocsPageHeaderLinks.vue
+// Docus' "Copy page" menu without the MCP items: the site is static on GitHub Pages,
+// there is no server to run MCP, and Docus shows "Copy MCP Server URL" and "Add MCP
+// Server" even with `mcp: { enabled: false }` — /mcp would only 404. Otherwise the same
+// as docus/app/components/docs/DocsPageHeaderLinks.vue
 const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
 const appBaseURL = runtimeConfig.app?.baseURL || '/'
@@ -14,8 +14,8 @@ const rawPrefix = (runtimeConfig.public.agentDiscovery as { rawPrefix?: string }
 const { copy, copied } = useClipboard()
 const { t } = useDocusI18n()
 
-const rawPath = computed(() => joinURL(appBaseURL, `${joinURL(rawPrefix, route.path)}.md`))
-const markdownLink = computed(() => `${window?.location?.origin}${rawPath.value}`)
+const rawPath = computed(() => `${joinURL(rawPrefix, route.path)}.md`)
+const markdownLink = computed(() => `${window?.location?.origin}${joinURL(appBaseURL, rawPath.value)}`)
 
 const items = computed(() => [
   {
@@ -45,6 +45,7 @@ const items = computed(() => [
   },
 ])
 
+// Nuxt's $fetch adds app.baseURL itself
 async function copyPage() {
   copy(await $fetch<string>(rawPath.value))
 }

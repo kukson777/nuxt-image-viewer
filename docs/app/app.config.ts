@@ -55,7 +55,8 @@ export default defineAppConfig({
         {
           icon: 'i-lucide-bot',
           label: 'llms.txt',
-          to: '/llms.txt',
+          // A full address: a file, not a page, gets no app.baseURL from the link
+          to: 'https://kukson777.github.io/nuxt-image-viewer/llms.txt',
           target: '_blank',
         },
       ],

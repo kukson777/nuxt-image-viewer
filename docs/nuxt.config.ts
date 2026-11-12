@@ -47,11 +47,13 @@ export default defineNuxtConfig({
       'Install with `npx nuxt module add nuxt-image-viewer`. Mark images with `<ZoomImage src width height caption>` (width and height of the full image), group them with a `data-image-viewer-group` container, or open from code with `useImageViewer().open(items, index, options)`.',
       'Customise with options in `nuxt.config` (`imageViewer: {...}`), per-call options of `open()`, `--image-viewer-*` CSS variables and `.image-viewer__*` BEM classes. Set `css: false` to style from scratch.',
       'Options for one gallery: wrap it in `<ImageViewerGroup :options="{...}">` — anything `open()` takes, including custom `buttons` and `controls` (own prev / next arrows). For every viewer: `useImageViewer().configure({...})` in a client plugin.',
-      'Reading this documentation as an agent: /llms-full.txt contains every page in one file; any page is also available as Markdown under /raw/<path>.md, and the MCP server is at /mcp.',
+      'Reading this documentation as an agent: /llms-full.txt contains every page in one file; any page is also available as Markdown under /raw/<path>.md.',
     ],
   },
+  // An MCP server needs a running server, and the site is static on GitHub Pages:
+  // /mcp would only 404. Agents read llms.txt and the Markdown of the pages instead
   mcp: {
-    name: 'Nuxt Image Viewer documentation',
+    enabled: false,
   },
   // robots.txt and /.well-known only work at the root of a domain — in a subfolder they
   // are never read, and both modules refuse to build there: no robots.txt, and agent

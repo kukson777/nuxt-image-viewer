@@ -12,7 +12,7 @@ const features = [
   { icon: 'i-lucide-feather', title: 'No dependencies', description: 'Plain Vue, plain CSS and inline SVG. No lightbox library, no VueUse, no UI kit — the viewer loads on the first open.' },
   { icon: 'i-lucide-palette', title: 'Yours to style', description: 'Options in nuxt.config and per call, CSS variables, BEM classes in a cascade layer — or turn the styles off.' },
   { icon: 'i-lucide-accessibility', title: 'Accessible', description: 'A real dialog with keyboard control, a focus trap, focus return and reduced motion support.' },
-  { icon: 'i-lucide-bot', title: 'Agent-ready', description: 'A typed API with JSDoc everywhere, plus llms.txt and an MCP server for these docs.' },
+  { icon: 'i-lucide-bot', title: 'Agent-ready', description: 'A typed API with JSDoc everywhere, plus llms.txt and every page of these docs as Markdown.' },
 ]
 
 const grid = useTemplateRef('grid')

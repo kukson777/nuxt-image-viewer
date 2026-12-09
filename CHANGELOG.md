@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### 🚀 Enhancements
+
+- `nuxt-image-viewer/vue`: the viewer in a Vue app without Nuxt, with `createImageViewer()`, `useImageViewer()`, `ZoomImage` and `ImageViewerGroup`; SSR and prerendering supported
+- `nuxt-image-viewer/style.css`: the default styles as a separate import
+- Button icons given as names fall back to a global `UIcon`, as registered by the Vue plugin of Nuxt UI
+
+### 🏡 Chore
+
+- The viewer core moved out of the Nuxt plugin into `viewer.ts`, shared by both entry points; the Nuxt module works as before
+- `playground-vue/`: an example app with Vite and Vue
+
 ## v1.1.0
 
 > 1.1.0 is a minor release: buttons and arrows of your own, options for one gallery, and controls that step aside while you look at the image.

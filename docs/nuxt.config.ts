@@ -47,6 +47,7 @@ export default defineNuxtConfig({
       'Install with `npx nuxt module add nuxt-image-viewer`. Mark images with `<ZoomImage src width height caption>` (width and height of the full image), group them with a `data-image-viewer-group` container, or open from code with `useImageViewer().open(items, index, options)`.',
       'Customise with options in `nuxt.config` (`imageViewer: {...}`), per-call options of `open()`, `--image-viewer-*` CSS variables and `.image-viewer__*` BEM classes. Set `css: false` to style from scratch.',
       'Options for one gallery: wrap it in `<ImageViewerGroup :options="{...}">` — anything `open()` takes, including custom `buttons` and `controls` (own prev / next arrows). For every viewer: `useImageViewer().configure({...})` in a client plugin.',
+      'Vue 3 without Nuxt: `app.use(createImageViewer(options))` and an import of `nuxt-image-viewer/style.css`; `ZoomImage`, `ImageViewerGroup` and `useImageViewer` are imported from `nuxt-image-viewer/vue`. SSR and prerendering are supported.',
       'Reading this documentation as an agent: /llms-full.txt contains every page in one file; any page is also available as Markdown under /raw/<path>.md.',
     ],
   },

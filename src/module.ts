@@ -1,5 +1,6 @@
 import { addComponent, addImports, addPlugin, createResolver, defineNuxtModule, hasNuxtModule } from '@nuxt/kit'
 import { defu } from 'defu'
+import { imageViewerDefaults } from './runtime/defaults'
 import type { ImageViewerConfig } from './runtime/types'
 
 export type * from './runtime/types'
@@ -36,36 +37,7 @@ export default defineNuxtModule<ModuleOptions>({
     compatibility: { nuxt: '>=3.13.0' },
   },
   defaults: {
-    zIndex: 1000,
-    bgOpacity: 0.8,
-    loop: true,
-    spacing: 0.1,
-    maxZoom: 4,
-    closeOnVerticalDrag: true,
-    closeOnBackdropClick: true,
-    idleDelay: 4000,
-    idleHidesCaption: true,
-    ui: {
-      counter: true,
-      zoom: true,
-      fullscreen: true,
-      close: true,
-      arrows: true,
-      caption: true,
-    },
-    labels: {
-      dialog: 'Image viewer',
-      close: 'Close',
-      zoomIn: 'Zoom in',
-      zoomOut: 'Zoom out',
-      fullscreen: 'Fullscreen',
-      exitFullscreen: 'Exit fullscreen',
-      prev: 'Previous',
-      next: 'Next',
-    },
-    openClass: 'image-viewer-open',
-    hide: [],
-    autoOpen: true,
+    ...imageViewerDefaults,
     componentName: 'ZoomImage',
     nuxtImage: 'auto',
     css: true,

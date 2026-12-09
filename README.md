@@ -14,6 +14,7 @@ Full-screen image viewer (lightbox) for Nuxt. The image expands from its place o
 - Options in `nuxt.config` and per call, CSS variables, BEM classes, a cascade layer
 - Dialog semantics, keyboard, focus trap and return, reduced motion
 - Pointer events: the same gestures for mouse and touch, no empty frames at any swiping pace
+- Works in Vue apps without Nuxt too: `nuxt-image-viewer/vue`
 
 ## Setup
 
@@ -230,6 +231,55 @@ export default defineNuxtPlugin(() => {
 })
 ```
 
+## Vue without Nuxt
+
+The same viewer for a Vite + Vue 3 app, through the `nuxt-image-viewer/vue` entry point. It doesn't import Nuxt: the bundle gets the viewer, `vue` and `defu`.
+
+```ts
+// main.ts
+import { createApp } from 'vue'
+import { createImageViewer } from 'nuxt-image-viewer/vue'
+import 'nuxt-image-viewer/style.css'
+import App from './App.vue'
+
+createApp(App)
+  .use(createImageViewer({ zIndex: 100 })) // the options of nuxt.config, all optional
+  .mount('#app')
+```
+
+Components aren't registered globally. Import them where you need them, or register them yourself with `app.component()`:
+
+```vue
+<script setup lang="ts">
+import { ImageViewerGroup, ZoomImage, useImageViewer } from 'nuxt-image-viewer/vue'
+
+const viewer = useImageViewer()
+</script>
+
+<template>
+  <ImageViewerGroup :options="{ loop: false }">
+    <ZoomImage src="/photos/a.jpg" :width="2400" :height="1600" caption="Dawn" />
+  </ImageViewerGroup>
+</template>
+```
+
+| Export | |
+| --- | --- |
+| `createImageViewer(options?)` | Plugin for `app.use()`. Takes the options of `imageViewer` in `nuxt.config`, except `componentName`, `nuxtImage` and `css`. |
+| `useImageViewer()` | The same API as in Nuxt, through `inject()`. Outside `setup()` it returns the viewer of the app installed last. |
+| `ZoomImage`, `ImageViewerGroup` | The components. `ZoomImage` renders a plain `<img>`, there is no `<NuxtImg>` variant. |
+| `imageViewerKey` | Injection key: `inject(imageViewerKey)` is `useImageViewer()`. Also `$imageViewer` in templates. |
+| `imageViewerDefaults` | Default options. |
+| Types | The same as from `'nuxt-image-viewer'`, plus `ImageViewerOptions`. |
+
+The styles are a separate import, `nuxt-image-viewer/style.css`. Leave it out to style the BEM classes from scratch.
+
+SSR and prerendering (`renderToString`) work: on the server the plugin touches neither `window` nor `document`, `useImageViewer()` returns a no-op, and `ZoomImage` renders an `<img>` with the viewer attributes. Click handlers are set up in the browser by `app.use()`.
+
+Icon names in custom buttons (`icon: 'i-lucide-download'`) are drawn by a global `Icon` or `UIcon` component, which the Vue plugin of Nuxt UI registers. Without one, pass icon components.
+
+[`playground-vue/`](./playground-vue) is a working example: Vite, Vue and a prerendered page.
+
 ## Styling
 
 ### CSS variables
@@ -318,6 +368,7 @@ Page images get `cursor: zoom-in` and a focus ring via `[data-image-viewer]`.
 - Configure globally in `nuxt.config` → `imageViewer` (`ModuleOptions`); per call with `ImageViewerOpenOptions` (behaviour, `ui`, `labels`).
 - Restyle with `--image-viewer-*` variables; deeper changes target `.image-viewer__*` classes (unlayered CSS wins), or `css: false`.
 - Types: `ModuleOptions`, `ImageViewerItem`, `ImageViewerOpenOptions`, `ImageViewerApi`, `ImageViewerSlide`, `ImageViewerUi`, `ImageViewerLabels` from `'nuxt-image-viewer'`.
+- Vue without Nuxt: `app.use(createImageViewer(options?))`, `import 'nuxt-image-viewer/style.css'`; `ZoomImage`, `ImageViewerGroup` and `useImageViewer` are imported from `'nuxt-image-viewer/vue'`, not auto-imported.
 
 ## Development
 
@@ -325,10 +376,13 @@ Page images get `cursor: zoom-in` and a focus ring via `[data-image-viewer]`.
 npm install
 npm run dev:prepare  # stub the module, generate types
 npm run dev          # playground on http://localhost:3000
+npm run prepack      # build the package, the Vue entry point included
+npm run dev -w playground-vue    # Vue playground without Nuxt (needs the built package)
+npm run build -w playground-vue  # its prerendered build in playground-vue/dist
 npm run docs:dev     # documentation site (Docus) in docs/
 npm run docs:build   # static documentation site in docs/.output/public
 npm run lint
-npm run test         # e2e: SSR + browser (local: system Edge, CI: Chromium)
+npm run test         # e2e: SSR + browser (local: system Edge, CI: Chromium), Nuxt and Vue
 npm run test:types
 ```
 

@@ -1,8 +1,6 @@
-import { computed } from 'vue'
 import type { ImageViewerApi } from '../types'
+import { createInertViewer } from '../viewer'
 import { useNuxtApp } from '#imports'
-
-const noop = () => {}
 
 /**
  * Control the image viewer from code.
@@ -13,15 +11,5 @@ const noop = () => {}
  */
 export function useImageViewer(): ImageViewerApi {
   // The plugin is client-only: on the server nothing opens
-  return useNuxtApp().$imageViewer ?? {
-    isOpen: computed(() => false),
-    index: computed(() => 0),
-    items: computed(() => []),
-    open: async () => {},
-    configure: noop,
-    close: noop,
-    next: noop,
-    prev: noop,
-    goTo: noop,
-  }
+  return useNuxtApp().$imageViewer ?? createInertViewer()
 }

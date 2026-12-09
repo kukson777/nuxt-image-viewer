@@ -29,6 +29,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # The Vue playground checks the types of the built package
+      - name: Build
+        run: npm run prepack
+
       - name: Types
         run: npm run test:types
 

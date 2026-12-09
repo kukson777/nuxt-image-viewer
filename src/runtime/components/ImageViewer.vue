@@ -460,13 +460,18 @@ async function close() {
 }
 
 // Custom buttons. An icon given as a name is drawn by Nuxt Icon — its global Icon
-// component, also behind Nuxt UI's UIcon. It's looked up only when a name is used, so
-// without Nuxt Icon the module works as long as icons are components
+// component, also behind Nuxt UI's UIcon; in a Vue app without Nuxt, by the global UIcon
+// of Nuxt UI. It's looked up only when a name is used, so without them the viewer works
+// as long as icons are components
+function resolveIcon() {
+  const icon = resolveDynamicComponent('Icon')
+  return typeof icon === 'string' ? resolveDynamicComponent('UIcon') : icon
+}
 const iconByName = options.buttons.some(button => typeof button.icon === 'string')
-  ? resolveDynamicComponent('Icon')
+  ? resolveIcon()
   : undefined
 if (typeof iconByName === 'string')
-  console.warn('[nuxt-image-viewer] Button icons given as names need Nuxt Icon (@nuxt/icon, included in Nuxt UI). Install it or pass an icon component.')
+  console.warn('[nuxt-image-viewer] Button icons given as names need Nuxt Icon (@nuxt/icon, included in Nuxt UI) or, without Nuxt, the UIcon of Nuxt UI. Install one or pass an icon component.')
 
 const buttons = options.buttons.map(button => typeof button.icon === 'string'
   ? { ...button, iconComponent: typeof iconByName === 'string' ? undefined : iconByName, iconName: button.icon }
